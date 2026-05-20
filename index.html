@@ -480,8 +480,19 @@
       80%  { transform: translateX(4px); }
     }
 
-    .quiz-feedback { font-size: .95rem; font-style: italic; color: #b03030; margin-top: 8px; }
-    .quiz-feedback.ok { color: var(--deep-rose); }
+    .quiz-feedback {
+      font-size: 1.05rem; font-style: italic; font-weight: 600;
+      color: #b03030; margin-top: 14px;
+      background: rgba(192,57,43,.08);
+      border: 1.5px solid rgba(192,57,43,.25);
+      border-radius: 3px; padding: 10px 18px;
+      transition: opacity .3s;
+    }
+    .quiz-feedback.ok {
+      color: var(--wine);
+      background: rgba(201,160,80,.12);
+      border-color: rgba(201,160,80,.4);
+    }
     .quiz-success { text-align: center; }
     .quiz-progress { font-size: .82rem; color: var(--gold); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
 
@@ -942,50 +953,52 @@
 
         <!-- BEAT 2 · Para 1 -->
         <div class="letter-beat" data-beat="2">
-          <p class="letter-para">There was a time — not so long ago — when we were in a rough place. We were finding our way back to each other through the mess of it all, and I won't pretend that was easy. For either of us.</p>
+          <p class="letter-para">There was a point this year when we were not quite okay. Not broken — but somewhere in between. Finding our footing. And in the middle of all of that, our anniversary came and went. Quietly. Without ceremony.</p>
         </div>
 
-        <!-- BEAT 3 · Impact: we made it -->
+        <!-- BEAT 3 · Impact -->
         <div class="letter-beat letter-impact-wrap" data-beat="3">
-          <span class="letter-impact">But we made it through.</span>
+          <span class="letter-impact">That stayed with me.</span>
+          <span class="letter-impact-sub">Longer than I let on.</span>
         </div>
 
         <!-- BEAT 4 · Para 2 -->
         <div class="letter-beat" data-beat="4">
-          <p class="letter-para">And in the middle of all that, an anniversary came and went without a single celebration. No cake, no dinner, no anything. And that has sat with me ever since.</p>
+          <p class="letter-para">Because you deserved that day. You deserved to be celebrated, to be held, to feel chosen — and I let it pass like it was nothing.</p>
+          <p class="letter-para" style="margin-top:14px;">It was not nothing.</p>
         </div>
 
-        <!-- BEAT 5 · Impact: I decided -->
+        <!-- BEAT 5 · Impact -->
         <div class="letter-beat letter-impact-wrap" data-beat="5">
-          <span class="letter-impact">So I decided to fix it.</span>
-          <span class="letter-impact-sub">Quietly, in my own way.</span>
+          <span class="letter-impact">So this is me making it right.</span>
+          <span class="letter-impact-sub">Late. But real. And completely meant.</span>
         </div>
 
         <!-- BEAT 6 · Para 3 -->
         <div class="letter-beat" data-beat="6">
-          <p class="letter-para">Everything ahead of you — every plan, every evening out, every adventure I have arranged — is my tribute to that anniversary we never celebrated.</p>
+          <p class="letter-para">Every plan ahead — every evening, every place, every little thing I arranged — is not just a date. It is an apology made into action. It is me choosing you, out loud, the way I should have chosen you then.</p>
         </div>
 
-        <!-- BEAT 7 · Impact: You were always worth it (peak emotional moment) -->
+        <!-- BEAT 7 · Peak emotional moment -->
         <div class="letter-beat letter-impact-wrap letter-impact-hero" data-beat="7">
-          <span class="letter-impact">You were always worth showing up for.</span>
-          <span class="letter-impact-sub">You were always worth the effort.</span>
-          <span class="letter-impact-sub">Even when things were hard.</span>
+          <span class="letter-impact">I still love you.</span>
+          <span class="letter-impact-sub">I still choose you.</span>
+          <span class="letter-impact-sub">I am not sure I ever stopped.</span>
         </div>
 
-        <!-- BEAT 8 · Para 4 -->
+        <!-- BEAT 8 · Closing -->
         <div class="letter-beat" data-beat="8">
-          <p class="letter-para">Happy anniversary, beautiful. This one is overdue, but I mean every single part of it.</p>
+          <p class="letter-para">Happy anniversary, Miyoba. It is overdue. But I mean it more because of what we walked through to get here. You are not someone I take for granted. You never have been.</p>
         </div>
 
-        <!-- BEAT 9 · Para 5 -->
+        <!-- BEAT 9 · Gift tease -->
         <div class="letter-beat" data-beat="9">
-          <p class="letter-para" style="font-size:.95rem; color:var(--text-muted);">And there is one more thing — your actual gift is still coming. If you want to find out what it is… you will have to answer a few questions first. 😊</p>
+          <p class="letter-para" style="font-size:.95rem; color:var(--text-muted);">There is something waiting for you at the end of this. Something I chose with you in mind. But first — a few questions. 😊</p>
         </div>
 
         <!-- BEAT 10 · Signature -->
         <div class="letter-beat letter-sign-wrap" data-beat="10">
-          <span class="letter-sign-text">Always yours, ♡</span>
+          <span class="letter-sign-text">Yours, always ♡</span>
         </div>
 
         <!-- BEAT 11 · CTA -->
@@ -1390,12 +1403,12 @@
           var self = this;
           self.classList.add('correct');
           showFeedbackOk(q === 1 ? 'That\'s my favourite! ❤️' : 'Yes! My favourite thing about you ❤️');
-          setTimeout(function () { advanceQuiz(); }, 750);
+          setTimeout(function () { advanceQuiz(); }, 2000);
         } else {
           var self = this;
           self.classList.add('wrong');
           showFeedbackErr('Not quite… think about it again 😊');
-          setTimeout(function () { self.classList.remove('wrong'); clearFeedback(); }, 900);
+          setTimeout(function () { self.classList.remove('wrong'); clearFeedback(); }, 1800);
         }
       });
     });
@@ -1408,11 +1421,11 @@
       if (val === 'blue') {
         inp.style.borderColor = 'var(--gold)';
         showFeedbackOk('Of course it is! 💙❤️');
-        setTimeout(function () { advanceQuiz(); }, 750);
+        setTimeout(function () { advanceQuiz(); }, 2000);
       } else {
         inp.classList.add('shake');
         showFeedbackErr('Hmm, not quite… try again 😊');
-        setTimeout(function () { inp.classList.remove('shake'); clearFeedback(); }, 900);
+        setTimeout(function () { inp.classList.remove('shake'); clearFeedback(); }, 1800);
       }
     }
     document.getElementById('btn-color-submit').addEventListener('click', submitColor);
