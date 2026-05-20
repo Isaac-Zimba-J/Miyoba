@@ -976,7 +976,7 @@
 
         <!-- BEAT 6 · Para 3 -->
         <div class="letter-beat" data-beat="6">
-          <p class="letter-para">Every plan ahead — every evening, every place, every little thing I arranged is not just a date. It is an apology made into action. It is me choosing you, out loud, the way I should have chosen you then.</p>
+          <p class="letter-para">Every plan ahead every evening, every place, every little thing I arranged is not just a date. It is an apology made into action. It is me choosing you, out loud, the way I should have chosen you then.</p>
         </div>
 
         <!-- BEAT 7 · Peak emotional moment -->
@@ -1507,28 +1507,26 @@
     var gMoves  = 0;
     var gSolved = false;
 
-    /* Load image 12, measure natural size, scale to fit viewport */
     var gpImg = new Image();
     gpImg.src = 'src/app/pictures/12.jpeg';
-    gpImg.onload = function () {
-      var maxW = Math.min(window.innerWidth  - 48, 360);
-      var maxH = Math.min(window.innerHeight - 220, 540);
-      var scale = Math.min(maxW / gpImg.naturalWidth, maxH / gpImg.naturalHeight);
-      GTILE_W = Math.floor(gpImg.naturalWidth  * scale / GP);
-      GTILE_H = Math.floor(gpImg.naturalHeight * scale / GP);
-    };
 
     document.getElementById('btn-try-gift').addEventListener('click', function () {
       showScene('scene-gift-puzzle');
-      setTimeout(initGiftPuzzle, 500);
+      setTimeout(initGiftPuzzle, 700);
     });
 
     function initGiftPuzzle() {
       gMoves = 0; gSolved = false;
       document.getElementById('gp-moves').textContent = '0';
       document.getElementById('gp-solved').classList.remove('show');
-      /* apply computed tile size to grid */
-      var grid = document.getElementById('gp-grid');
+      var grid   = document.getElementById('gp-grid');
+      var availW = grid.parentElement.clientWidth - 8;
+      var availH = Math.min(window.innerHeight - 280, 500);
+      var natW   = gpImg.naturalWidth  || 810;
+      var natH   = gpImg.naturalHeight || 1080;
+      var scale  = Math.min(availW / natW, availH / natH);
+      GTILE_W    = Math.floor(natW * scale / GP);
+      GTILE_H    = Math.floor(natH * scale / GP);
       grid.style.gridTemplateColumns = 'repeat(3, ' + GTILE_W + 'px)';
       grid.style.gridTemplateRows    = 'repeat(3, ' + GTILE_H + 'px)';
       gState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
