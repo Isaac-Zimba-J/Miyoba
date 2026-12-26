@@ -7,14 +7,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
   <style>
     body { margin: 0; min-height: 100dvh; display: grid; place-content: center; justify-items: center; padding: 1rem; box-sizing: border-box; background: radial-gradient(circle at 50% 20%, #7a2247, #2b0f1c 70%); color: #ffe9f0; font: 1.1rem Nunito, system-ui, sans-serif; text-align: center; }
-    form { width: min(22rem, 100vw - 2rem); box-sizing: border-box; padding: 2.5rem 1.75rem; display: grid; gap: 1.25rem; background: #ffffff14; border: 1px solid #ffffff2e; border-radius: 1.75rem; box-shadow: 0 1.5rem 4rem #0006; backdrop-filter: blur(12px); animation: rise .6s ease-out; }
+    .card { width: min(22rem, 100vw - 2rem); box-sizing: border-box; padding: 2.5rem 1.75rem; display: grid; gap: 1.25rem; background: #ffffff14; border: 1px solid #ffffff2e; border-radius: 1.75rem; box-shadow: 0 1.5rem 4rem #0006; backdrop-filter: blur(12px); animation: rise .6s ease-out; }
     .heart { font-size: 3rem; animation: beat 1.4s infinite; }
     h1 { margin: 0; font: 3rem "Great Vibes", cursive; }
     p { margin: 0; line-height: 1.5; }
-    input, textarea, button { font: inherit; width: 100%; box-sizing: border-box; padding: .8rem 1rem; border-radius: 2rem; border: 2px solid transparent; }
+    input, button { font: inherit; width: 100%; box-sizing: border-box; padding: .8rem 1rem; border-radius: 2rem; border: 2px solid transparent; }
     input { text-align: center; letter-spacing: .3em; background: #fff; color: #2b0f1c; }
-    textarea { resize: vertical; border-radius: 1rem; background: #fff; color: #2b0f1c; }
-    input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid #ffc2d4; outline-offset: 2px; }
+    input:focus-visible, button:focus-visible { outline: 3px solid #ffc2d4; outline-offset: 2px; }
     button { background: linear-gradient(90deg, #e8557f, #ff8a65); color: #fff; font-weight: 700; cursor: pointer; transition: transform .2s; }
     button:hover { transform: translateY(-2px); }
     video { max-width: 100%; max-height: 92dvh; border-radius: 1.25rem; box-shadow: 0 1.5rem 4rem #0008; animation: rise .6s ease-out; }
@@ -30,7 +29,7 @@
   </style>
 </head>
 <body>
-  <form id="quiz">
+  <form id="quiz" class="card">
     <div class="heart" aria-hidden="true">💕</div>
     <h1>Hey you</h1>
     <p><label for="answer" id="question"></label></p>
@@ -38,27 +37,16 @@
     <button>Unlock 🔓</button>
   </form>
   <video id="video" src="video.mp4" controls playsinline preload="metadata" hidden></video>
-  <form id="after" hidden>
+  <div id="after" class="card" hidden>
     <div class="sad" aria-hidden="true">😔<i></i><i></i></div>
-    <p><label for="reply" id="question2"></label></p>
-    <textarea id="reply" rows="3" placeholder="Say something back…" maxlength="1000" required></textarea>
-    <button>Send 💕</button>
-    <p id="status" role="status"></p>
-  </form>
+    <p id="question2">I just want my wife back, honestly.</p>
+  </div>
 
   <script>
     // Edit these to change the question.
     const QUESTION = 'For security, what’s my phone password?';
     const ANSWER = '1234';
     const WRONG_LINK = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
-
-    const AFTER_QUESTION = 'I just want my wife back, honestly.';
-    // Notifications arrive in the ntfy app under this topic.
-    const TOPIC = 'https://ntfy.sh/miyoba-dc1ecb4cc1de571f';
-
-    const notify = text => fetch(TOPIC, { method: 'POST', body: text, keepalive: true })
-      .then(r => { if (!r.ok) throw new Error(r.status); });
-    const tell = text => notify(text).catch(() => {}); // tracking must never break the page
 
     const clean = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
     const quiz = document.getElementById('quiz');
@@ -74,35 +62,15 @@
       quiz.hidden = true;
       video.hidden = false;
       video.play().catch(() => {}); // if blocked, the controls are there
-      tell('She unlocked the video 🔓');
-    });
-
-    // shortcut: skipping ahead counts as watched; track video.played if that matters.
-    const marks = [[0, 'She started the video ▶️'], [.25, '25% watched'], [.5, 'Halfway 💕'], [.75, '75% watched']];
-    video.addEventListener('timeupdate', () => {
-      while (marks.length && video.currentTime > marks[0][0] * video.duration) tell(marks.shift()[1]);
     });
 
     const after = document.getElementById('after');
-    const status = document.getElementById('status');
-    document.getElementById('question2').textContent = AFTER_QUESTION;
     video.addEventListener('ended', () => {
-      tell('She finished the video 🎉');
       if (document.fullscreenElement) document.exitFullscreen();
       else video.webkitExitFullscreen?.(); // iPhone
       video.hidden = true;
       after.hidden = false;
     }, { once: true });
-
-    after.addEventListener('submit', e => {
-      e.preventDefault();
-      const button = after.querySelector('button');
-      button.disabled = true;
-      status.textContent = 'Sending…';
-      notify('Her answer: ' + document.getElementById('reply').value.trim())
-        .then(() => { status.textContent = 'Sent 💕'; })
-        .catch(() => { button.disabled = false; status.textContent = 'That didn’t send. Try again?'; });
-    });
   </script>
 </body>
 </html>
